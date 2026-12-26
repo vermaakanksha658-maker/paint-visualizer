@@ -25,7 +25,7 @@ export type WallSelectionData = {
   brushStrokes: BrushStroke[];
 };
 
-export const users = pgTable("users", {
+export const users = pgTable("pv_users", {
   id: text("id").primaryKey(),
   name: text("name").notNull(),
   email: text("email").notNull().unique(),
@@ -37,7 +37,7 @@ export const users = pgTable("users", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
-export const colors = pgTable("colors", {
+export const colors = pgTable("pv_colors", {
   id: text("id").primaryKey(),
   code: text("code").notNull().unique(),
   name: text("name").notNull(),
@@ -55,7 +55,7 @@ export const colors = pgTable("colors", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
-export const patterns = pgTable("patterns", {
+export const patterns = pgTable("pv_patterns", {
   id: text("id").primaryKey(),
   code: text("code").notNull().unique(),
   name: text("name").notNull(),
@@ -68,7 +68,7 @@ export const patterns = pgTable("patterns", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
-export const presetRooms = pgTable("preset_rooms", {
+export const presetRooms = pgTable("pv_preset_rooms", {
   id: text("id").primaryKey(),
   slug: text("slug").notNull().unique(),
   name: text("name").notNull(),
@@ -79,7 +79,7 @@ export const presetRooms = pgTable("preset_rooms", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
-export const projects = pgTable("projects", {
+export const projects = pgTable("pv_projects", {
   id: text("id").primaryKey(),
   userId: text("user_id")
     .notNull()
@@ -115,7 +115,7 @@ export const projects = pgTable("projects", {
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 
-export const projectTrials = pgTable("project_trials", {
+export const projectTrials = pgTable("pv_project_trials", {
   id: text("id").primaryKey(),
   projectId: text("project_id")
     .notNull()
@@ -140,7 +140,7 @@ export const projectTrials = pgTable("project_trials", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
-export const activityLogs = pgTable("activity_logs", {
+export const activityLogs = pgTable("pv_activity_logs", {
   id: text("id").primaryKey(),
   userId: text("user_id").references(() => users.id, { onDelete: "set null" }),
   action: text("action").notNull(),
@@ -150,14 +150,14 @@ export const activityLogs = pgTable("activity_logs", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
-export const systemSettings = pgTable("system_settings", {
+export const systemSettings = pgTable("pv_system_settings", {
   key: text("key").primaryKey(),
   value: jsonb("value").$type<unknown>().notNull(),
   description: text("description").notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 
-export const feedback = pgTable("feedback", {
+export const feedback = pgTable("pv_feedback", {
   id: text("id").primaryKey(),
   userId: text("user_id").references(() => users.id, { onDelete: "set null" }),
   projectId: text("project_id").references(() => projects.id, { onDelete: "set null" }),
